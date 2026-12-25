@@ -148,6 +148,13 @@ Cada modificación deja el archivo en mejor estado: legibilidad, comentarios, no
 
 ---
 
+# Deploy CI/CD
+
+- El deploy con `deploy/update.sh` debe validar que `quick-check`, `security` y `gitleaks` estén verdes para el commit exacto antes de actualizar `main` y rebuildar Docker.
+- No habilitar cron ni scripts que hagan `git pull` de `main` sin esa validación.
+
+---
+
 # Vercel CLI
 
 Logs de runtime y deploys para monitoreo de errores en producción.

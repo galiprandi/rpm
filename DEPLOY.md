@@ -46,7 +46,18 @@ La app queda disponible en el hostname del tunnel (`https://rpm.alitrio.com`).
 ./deploy/update.sh
 ```
 
-Hace `git pull` de `main` y, si cambió el HEAD, rebuild + restart de `app`.
+Si cambió `main`, primero verifica que los checks requeridos de GitHub
+(`quick-check`, `security` y `gitleaks`) estén verdes para ese commit exacto.
+Recién después actualiza el checkout con fast-forward y rebuild + restart de `app`.
+Si los checks están pendientes, fallidos o no se pueden consultar, el deploy se
+aborta y se reintenta en la próxima corrida.
+
+Debe ejecutarse desde un checkout de `main`; en otro branch o estado detached aborta.
+Requiere `curl` y `python3` en el host. Para evitar límites de rate limiting de
+la API pública puede definirse `GITHUB_TOKEN` o `GH_TOKEN`; no es obligatorio
+mientras el repo sea público. Los checks requeridos pueden overridearse con
+`RPM_REQUIRED_CHECKS` solo para pruebas o migraciones operativas.
+
 Para auto-deploy cada 2 minutos:
 
 ```cron
